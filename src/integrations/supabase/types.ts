@@ -14,16 +14,293 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      founder_profiles: {
+        Row: {
+          ask_amount: number
+          company_name: string
+          created_at: string
+          headcount: number | null
+          id: string
+          location: string | null
+          min_check_size: number
+          mrr: number | null
+          sector: string
+          stage: string
+          tagline: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ask_amount?: number
+          company_name: string
+          created_at?: string
+          headcount?: number | null
+          id?: string
+          location?: string | null
+          min_check_size?: number
+          mrr?: number | null
+          sector: string
+          stage: string
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ask_amount?: number
+          company_name?: string
+          created_at?: string
+          headcount?: number | null
+          id?: string
+          location?: string | null
+          min_check_size?: number
+          mrr?: number | null
+          sector?: string
+          stage?: string
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      investor_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          firm_name: string
+          id: string
+          sectors_focus: string[]
+          stages_focus: string[]
+          ticket_size_max: number
+          ticket_size_min: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          firm_name: string
+          id?: string
+          sectors_focus?: string[]
+          stages_focus?: string[]
+          ticket_size_max?: number
+          ticket_size_min?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          firm_name?: string
+          id?: string
+          sectors_focus?: string[]
+          stages_focus?: string[]
+          ticket_size_max?: number
+          ticket_size_min?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      match_signals: {
+        Row: {
+          created_at: string
+          id: string
+          receiver_id: string
+          sender_id: string
+          status: Database["public"]["Enums"]["match_status"]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          receiver_id: string
+          sender_id: string
+          status?: Database["public"]["Enums"]["match_status"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          receiver_id?: string
+          sender_id?: string
+          status?: Database["public"]["Enums"]["match_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pitch_videos: {
+        Row: {
+          access_level: Database["public"]["Enums"]["access_level"]
+          created_at: string
+          duration_seconds: number | null
+          founder_id: string
+          id: string
+          thumbnail_url: string | null
+          title: string
+          video_url: string
+        }
+        Insert: {
+          access_level?: Database["public"]["Enums"]["access_level"]
+          created_at?: string
+          duration_seconds?: number | null
+          founder_id: string
+          id?: string
+          thumbnail_url?: string | null
+          title: string
+          video_url: string
+        }
+        Update: {
+          access_level?: Database["public"]["Enums"]["access_level"]
+          created_at?: string
+          duration_seconds?: number | null
+          founder_id?: string
+          id?: string
+          thumbnail_url?: string | null
+          title?: string
+          video_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pitch_videos_founder_id_fkey"
+            columns: ["founder_id"]
+            isOneToOne: false
+            referencedRelation: "founder_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      structured_feedback: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          rating: number
+          reviewer_id: string
+          tags: string[]
+          video_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating: number
+          reviewer_id: string
+          tags?: string[]
+          video_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating?: number
+          reviewer_id?: string
+          tags?: string[]
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "structured_feedback_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "pitch_videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      video_audit_logs: {
+        Row: {
+          created_at: string
+          id: string
+          ip_address: string | null
+          video_id: string
+          viewer_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          video_id: string
+          viewer_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          video_id?: string
+          viewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_audit_logs_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "pitch_videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      access_level: "public" | "investor_only" | "nda_protected"
+      app_role: "founder" | "investor" | "admin"
+      match_status: "pending" | "mutual_interest" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +427,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      access_level: ["public", "investor_only", "nda_protected"],
+      app_role: ["founder", "investor", "admin"],
+      match_status: ["pending", "mutual_interest", "rejected"],
+    },
   },
 } as const
